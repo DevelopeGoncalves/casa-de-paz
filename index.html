@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Casa de Paz — Sistema de Semeadores</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -593,6 +593,80 @@
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: var(--cinza1); }
   ::-webkit-scrollbar-thumb { background: var(--cinza2); border-radius: 3px; }
+
+  /* ── ADAPTAÇÕES MOBILE (APP STYLE) E CORREÇÃO DO HEADER ────────── */
+  /* ── ADAPTAÇÕES MOBILE (APP STYLE 100%) ────────── */
+  /* ── ADAPTAÇÕES MOBILE (APP STYLE 100%) ────────── */
+  @media(max-width: 768px) {
+    /* Cabeçalho */
+    .header-inner { flex-wrap: wrap; justify-content: space-between; padding: 12px 16px; }
+    .header-stats { width: 100%; justify-content: space-between; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; gap: 0; }
+    
+    /* Formulários e Botões (Anti-zoom) */
+    .form-grid, .form-grid.triple { grid-template-columns: 1fr; gap: 14px; }
+    input, select, textarea { font-size: 16px; min-height: 48px; } 
+    .btn-primary, .btn-secondary { width: 100%; min-height: 50px; font-size: 16px; margin-top: 8px; justify-content: center; }
+    
+    /* Menu Inferior Fixo */
+    nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); z-index: 2000; border-top: 1px solid var(--cinza1); }
+    /* Menu mais espaçado e ícones alinhados */
+    .nav-inner { justify-content: space-around; padding: 0; padding-bottom: env(safe-area-inset-bottom); gap: 0; }
+    .tab { flex-direction: column; padding: 12px 0; gap: 6px; flex: 1; text-align: center; font-size: 0.75rem; border-bottom: none; border-top: 3px solid transparent; color: var(--cinza3); }
+    .tab.active { border-top-color: var(--ouro); color: var(--azul); background: transparent; font-weight: 600; }
+    
+    /* ── A MÁGICA PARA FICAR IGUAL AO PRINT ── */
+    
+    /* 1. Libera BASTANTE espaço no fundo da tela (140px) para o último card não ficar espremido */
+    main { padding-bottom: 140px !important; } 
+    
+    /* 2. Sobe o Botão Flutuante (+) bem acima da barra branca e afasta da lateral */
+    .add-btn { 
+      bottom: 95px !important; 
+      right: 20px !important; 
+      width: 56px !important;
+      height: 56px !important;
+      box-shadow: 0 4px 15px rgba(26, 58, 92, 0.4); /* Dá uma sombra mais bonita no app */
+    } 
+    
+    /* 3. Ajusta Grades (Gráficos e painéis em 1 coluna no celular) */
+    .grid2, .grid3 { grid-template-columns: 1fr !important; gap: 16px; }
+    
+    /* 4. Refina o espaçamento dos Cards */
+    .card { padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+  }@media(max-width: 768px) {
+    /* Cabeçalho */
+    .header-inner { flex-wrap: wrap; justify-content: space-between; padding: 12px 16px; }
+    .header-stats { width: 100%; justify-content: space-between; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; gap: 0; }
+    
+    /* Formulários e Botões (Anti-zoom) */
+    .form-grid, .form-grid.triple { grid-template-columns: 1fr; gap: 14px; }
+    input, select, textarea { font-size: 16px; min-height: 48px; } 
+    .btn-primary, .btn-secondary { width: 100%; min-height: 50px; font-size: 16px; margin-top: 8px; justify-content: center; }
+    
+    /* Menu Inferior Fixo */
+    nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); z-index: 2000; border-top: 1px solid var(--cinza1); }
+    .nav-inner { justify-content: space-between; padding: 0 5px; padding-bottom: env(safe-area-inset-bottom); overflow: visible; gap: 0; }
+    .tab { flex-direction: column; padding: 10px 0; gap: 4px; flex: 1; text-align: center; font-size: 0.65rem; border-bottom: none; border-top: 3px solid transparent; color: var(--cinza3); }
+    .tab.active { border-top-color: var(--ouro); color: var(--azul); background: transparent; }
+    
+    /* ── CORREÇÕES DO SEU ÚLTIMO PRINT ── */
+    
+    /* 1. Libera espaço no fundo para o último card não sumir atrás do menu */
+    main { padding-bottom: 110px !important; } 
+    
+    /* 2. Sobe o Botão Flutuante (+) para não encavalar no menu */
+    .add-btn { 
+      bottom: 85px !important; 
+      right: 20px !important; 
+      transform: scale(0.95); /* Deixa levemente menor na tela do celular */
+    } 
+    
+    /* 3. Ajusta Grades (Gráficos e painéis em 1 coluna no celular) */
+    .grid2, .grid3 { grid-template-columns: 1fr !important; gap: 16px; }
+    
+    /* 4. Refina o espaçamento dos Cards */
+    .card { padding: 16px; border-radius: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -633,21 +707,7 @@
 <!-- ╚══════════════════════════════╝ -->
 <div class="page active" id="page-dashboard">
   <div class="metrics-grid">
-    <div class="metric-card">
-      <div class="metric-num" id="m-total">0</div>
-      <div class="metric-lbl">Total de Visitas</div>
-      <div class="metric-sub" id="m-total-sub">—</div>
-    </div>
-    <div class="metric-card verde">
-      <div class="metric-num" id="m-casas">0</div>
-      <div class="metric-lbl">Casas Alcançadas</div>
-      <div class="metric-sub" id="m-casas-sub">famílias únicas</div>
-    </div>
-    <div class="metric-card ouro">
-      <div class="metric-num" id="m-semana">0</div>
-      <div class="metric-lbl">Visitas esta Semana</div>
-      <div class="metric-sub" id="m-semana-sub">—</div>
-    </div>
+
     <div class="metric-card roxo">
       <div class="metric-num" id="m-conversoes">0</div>
       <div class="metric-lbl">Conversões Registradas</div>
@@ -855,21 +915,6 @@
       <textarea id="f-obs" placeholder="Descreva como foi a visita, o que conversaram, como a família se sentiu, pontos de oração..."></textarea>
     </div>
 
-    <!-- LOCALIZAÇÃO (simulada) -->
-    <div class="form-section-label">📍 Localização (para Mapa de Calor)</div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Latitude (opcional)</label>
-        <input type="number" id="f-lat" step="0.0001" placeholder="-20.3155">
-      </div>
-      <div class="form-group">
-        <label>Longitude (opcional)</label>
-        <input type="number" id="f-lng" step="0.0001" placeholder="-40.3128">
-      </div>
-    </div>
-    <p style="font-size:.76rem;color:var(--cinza3);margin-top:8px;">
-      💡 Se não preencher a localização, o sistema usará o bairro para estimar a posição no mapa.
-    </p>
 
     <div style="margin-top:28px;display:flex;gap:14px;align-items:center;">
       <button class="btn-primary" onclick="salvarVisita()">🌱 Registrar Visita</button>
@@ -941,26 +986,11 @@
     </div>
     <div class="card">
       <div class="card-title"><span class="icon">📍</span> Legenda</div>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
-        <div style="display:flex;align-items:center;gap:10px;font-size:.83rem;">
-          <span style="width:14px;height:14px;border-radius:50%;background:#27AE60;display:inline-block;"></span> Casa aberta / receptiva
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.83rem;">
-          <span style="width:14px;height:14px;border-radius:50%;background:#7C5CBF;display:inline-block;"></span> Precisa de retorno
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.83rem;">
-          <span style="width:14px;height:14px;border-radius:50%;background:#F39C12;display:inline-block;"></span> Casa fechada por ora
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.83rem;">
-          <span style="width:14px;height:14px;border-radius:50%;background:#E74C3C;display:inline-block;"></span> Decisão de Fé!
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.83rem;">
-          <span style="width:14px;height:14px;border-radius:50%;background:#3D7AB5;display:inline-block;"></span> Já é membro
-        </div>
-        <hr style="border:none;border-top:1px solid var(--cinza1);">
-        <div style="font-size:.78rem;color:var(--cinza3);">
-          🔥 Mapa de calor = densidade de visitas por área
-        </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500;"><span style="width:16px;height:16px;border-radius:50%;background:#27AE60;"></span> Aberta / Receptiva</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500;"><span style="width:16px;height:16px;border-radius:50%;background:#7C5CBF;"></span> Precisa de retorno</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500;"><span style="width:16px;height:16px;border-radius:50%;background:#F39C12;"></span> Fechada</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500;"><span style="width:16px;height:16px;border-radius:50%;background:#E74C3C;"></span> Decisão de Fé</div>
       </div>
     </div>
     <div class="card">
@@ -1078,15 +1108,17 @@ const BAIRRO_COORDS = {
   'default': [-20.3155, -40.3128],
 };
 
-function getCoordsForVisita(v) {
-  if (v.lat && v.lng) return [parseFloat(v.lat), parseFloat(v.lng)];
-  const b = (v.fam_bairro || '').toLowerCase().trim();
+function getCoordsForVisita(bairro, endereco) {
+  const b = (bairro || '').toLowerCase().trim();
+  let base = BAIRRO_COORDS['default'];
   for (const [key, coords] of Object.entries(BAIRRO_COORDS)) {
-    if (b.includes(key) || key.includes(b)) return coords;
+    if (b.includes(key) || key.includes(b)) { base = coords; break; }
   }
-  // Add small random offset to avoid stacking
-  const base = BAIRRO_COORDS['default'];
-  return [base[0] + (Math.random()-.5)*.02, base[1] + (Math.random()-.5)*.02];
+  // Cria um pequeno desvio automático usando o nome da rua para não encavalar os pinos
+  const str = (endereco || '') + (bairro || '');
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  return [base[0] + (((Math.abs(hash) % 100) / 10000) - 0.005), base[1] + ((((Math.abs(hash) >> 2) % 100) / 10000) - 0.005)];
 }
 
 const STATUS_COLORS = {
@@ -1135,8 +1167,13 @@ function toggleCheck(el) {
 }
 function setReceptividade(n) {
   receptividadeAtual = n;
-  document.querySelectorAll('#receptividade-btns .star-btn').forEach((b,i)=>{
-    b.classList.toggle('active', i < n);
+  document.querySelectorAll('#receptividade-btns .star-btn').forEach((b, i) => {
+    // Agora apenas o botão clicado fica ativo (estilo rádio)
+    if (i === n - 1) {
+      b.classList.add('active');
+    } else {
+      b.classList.remove('active');
+    }
   });
 }
 function limparForm() {
@@ -1165,14 +1202,18 @@ function salvarVisita() {
   const famNome = document.getElementById('f-fam-nome').value.trim();
   const data = document.getElementById('f-data').value;
   const end = document.getElementById('f-fam-end').value.trim();
+  const bairro = document.getElementById('f-fam-bairro').value.trim();
 
-  if (!semNome || !famNome || !data || !end) {
-    toast('⚠️ Preencha os campos obrigatórios: semeador, família, data e endereço.', true);
+  if (!semNome || !famNome || !data || !end || !bairro) {
+    toast('⚠️ Preencha os campos obrigatórios.', true);
     return;
   }
 
   const atividades = [...document.querySelectorAll('#atividades-check .check-item.checked')]
     .map(el => el.querySelector('input').value);
+
+  // Gera a coordenada magicamente aqui:
+  const [lat, lng] = getCoordsForVisita(bairro, end);
 
   const visita = {
     id: Date.now(),
@@ -1187,7 +1228,7 @@ function salvarVisita() {
     fam_nome: famNome,
     fam_tel: document.getElementById('f-fam-tel').value.trim(),
     fam_end: end,
-    fam_bairro: document.getElementById('f-fam-bairro').value.trim(),
+    fam_bairro: bairro,
     fam_cidade: document.getElementById('f-fam-cidade').value.trim() || 'Vitória',
     fam_qtd: document.getElementById('f-fam-qtd').value || '1',
     fam_idade: document.getElementById('f-fam-idade').value,
@@ -1198,18 +1239,16 @@ function salvarVisita() {
     prox_visita: document.getElementById('f-prox-visita').value,
     pedidos: document.getElementById('f-pedidos').value.trim(),
     obs: document.getElementById('f-obs').value.trim(),
-    lat: document.getElementById('f-lat').value,
-    lng: document.getElementById('f-lng').value,
+    lat: lat,
+    lng: lng
   };
 
   visitas.unshift(visita);
   save();
   updateHeaderStats();
   limparForm();
-
-  // Seed animation
   spawnSeeds(event);
-  toast('✅ Visita registrada com sucesso! Que Deus abençoe essa semente!');
+  toast('✅ Visita registrada com sucesso!');
   setTimeout(() => setPage('historico'), 1200);
 }
 
@@ -1489,10 +1528,7 @@ function renderMapa() {
 
   if (!mapaInstance) {
     mapaInstance = L.map('map').setView([-20.3155, -40.3128], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap',
-      maxZoom: 18
-    }).addTo(mapaInstance);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(mapaInstance);
   } else {
     if (heatLayer)    { mapaInstance.removeLayer(heatLayer); heatLayer = null; }
     if (markersLayer) { mapaInstance.removeLayer(markersLayer); markersLayer = null; }
@@ -1500,82 +1536,63 @@ function renderMapa() {
 
   markersLayer = L.layerGroup().addTo(mapaInstance);
   const heatPoints = [];
+  const bMap = {}; // Variável para contar os bairros
 
   list.forEach(v => {
-    const [lat, lng] = getCoordsForVisita(v);
-    heatPoints.push([lat, lng, 0.8]);
+    // Conta os bairros sempre
+    const b = v.fam_bairro || 'Não informado';
+    bMap[b] = (bMap[b]||0)+1;
 
+    // Se a visita não tem lat, não bota no mapa (evita erro)
+    if(!v.lat) return;
+
+    heatPoints.push([v.lat, v.lng, 0.8]);
     const color = STATUS_COLORS[v.status] || '#3D7AB5';
-    const marker = L.circleMarker([lat, lng], {
-      radius: 10,
-      fillColor: color,
-      color: '#fff',
-      weight: 2,
-      opacity: 1,
-      fillOpacity: 0.85
-    });
+    const marker = L.circleMarker([v.lat, v.lng], { radius: 10, fillColor: color, color: '#fff', weight: 2, fillOpacity: 0.85 });
+    
+    // Formata o nome do status para a ficha
+    const statusLabels = { 'aberta':'Aberta / Receptiva', 'retorno':'Precisa de retorno', 'fechada':'Fechada', 'fe':'Decisão de Fé' };
+    const sLabel = statusLabels[v.status] || v.status;
+    
+    // Monta as estrelinhas de receptividade
+    let stars = '';
+    for(let i=1; i<=5; i++) stars += i <= (v.receptividade || 0) ? '★' : '☆';
 
-    const popup = `
-      <div style="font-family:Inter,sans-serif;min-width:220px;">
-        <div style="background:${color};color:#fff;padding:10px 12px;border-radius:6px 6px 0 0;margin:-14px -14px 12px;">
-          <strong style="font-size:.95rem;">${v.fam_nome}</strong>
-          <div style="font-size:.75rem;opacity:.85;">${STATUS_LABELS[v.status]||v.status}</div>
+    // Monta a ficha detalhada idêntica à sua original
+    const fichaHTML = `
+      <div style="min-width: 220px; font-family: 'Inter', sans-serif;">
+        <h4 style="margin: 0 0 5px 0; color: var(--azul); font-family: 'Playfair Display', serif; font-size: 1.1rem;">${v.fam_nome}</h4>
+        <p style="margin: 0 0 10px 0; font-size: 0.85rem; color: var(--cinza3); line-height: 1.3;">${v.fam_end} - ${v.fam_bairro}</p>
+        
+        <div style="margin-bottom: 10px;">
+          <span style="background: ${color}; color: #fff; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">${sLabel}</span>
         </div>
-        <div style="font-size:.82rem;line-height:1.7;padding:0 2px;">
-          <b>Endereço:</b> ${v.fam_end}<br>
-          <b>Bairro:</b> ${v.fam_bairro||'—'}<br>
-          <b>Semeador:</b> ${v.sem_nome}<br>
-          <b>Data:</b> ${formatDate(v.data)}<br>
-          <b>Visita Nº:</b> ${v.num_visita||1}<br>
-          ${v.receptividade ? `<b>Receptividade:</b> ${'⭐'.repeat(v.receptividade)}<br>` : ''}
-          ${v.pedidos ? `<b>Pedido:</b> ${v.pedidos}` : ''}
+        
+        <p style="margin: 4px 0; font-size: 0.85rem;"><strong>Semeador(es):</strong> ${v.sem_nome}</p>
+        <p style="margin: 4px 0; font-size: 0.85rem;"><strong>Data da Visita:</strong> ${v.data ? v.data.split('-').reverse().join('/') : ''}</p>
+        <p style="margin: 4px 0; font-size: 0.85rem;"><strong>Atividades:</strong> ${(v.atividades||[]).join(', ') || 'Nenhuma'}</p>
+        
+        <div style="margin-top: 10px; font-size: 1.1rem; color: #F1C40F;">
+          ${stars} <span style="font-size: 0.8rem; color: var(--cinza3);">(${v.receptividade || 0})</span>
         </div>
-      </div>`;
-    marker.bindPopup(popup, { maxWidth: 260 });
+      </div>
+    `;
+
+    marker.bindPopup(fichaHTML);
     markersLayer.addLayer(marker);
   });
 
   if (heatPoints.length > 0 && typeof L.heatLayer === 'function') {
-    heatLayer = L.heatLayer(heatPoints, {
-      radius: 35, blur: 22, maxZoom: 16,
-      gradient: { 0.2: '#3D7AB5', 0.5: '#C8A84B', 0.8: '#E74C3C', 1.0: '#7C0000' }
-    }).addTo(mapaInstance);
+    heatLayer = L.heatLayer(heatPoints, { radius: 35, blur: 22, maxZoom: 16 }).addTo(mapaInstance);
   }
 
-  // Por bairro
-  const bairroMap = {};
-  list.forEach(v => {
-    const b = v.fam_bairro || 'Não informado';
-    bairroMap[b] = (bairroMap[b]||0)+1;
-  });
+  // Preenche a lista de bairros
   const bairrEl = document.getElementById('bairros-stats');
-  const sorted = Object.entries(bairroMap).sort((a,b)=>b[1]-a[1]);
-  bairrEl.innerHTML = sorted.length === 0
-    ? '<p style="color:var(--cinza3);font-size:.85rem;">Nenhuma visita para exibir.</p>'
-    : sorted.map(([b,ct]) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--cinza1);font-size:.83rem;">
-        <span style="color:var(--texto);">${b}</span>
-        <span style="background:var(--azul);color:#fff;padding:2px 10px;border-radius:20px;font-size:.75rem;font-weight:600;">${ct}</span>
-      </div>`).join('');
-
-  // Resumo
-  const resEl = document.getElementById('mapa-resumo');
-  resEl.innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--cinza1);">
-        <span>Total de pontos</span><strong>${list.length}</strong>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--cinza1);">
-        <span>Bairros cobertos</span><strong>${sorted.length}</strong>
-      </div>
-      ${['aberta','retorno','fechada','conversao','membro'].map(s=>{
-        const ct = list.filter(v=>v.status===s).length;
-        if (!ct) return '';
-        return `<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--cinza1);">
-          <span>${STATUS_LABELS[s]}</span><strong>${ct}</strong>
-        </div>`;
-      }).join('')}
-    </div>`;
+  if(bairrEl) {
+    const sorted = Object.entries(bMap).sort((a,b)=>b[1]-a[1]);
+    bairrEl.innerHTML = sorted.length === 0 ? '<p style="color:var(--cinza3);font-size:.85rem;">Nenhuma visita.</p>' : 
+      sorted.map(([b,ct]) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--cinza1);font-size:.83rem;"><span>${b}</span><strong>${ct}</strong></div>`).join('');
+  }
 
   setTimeout(() => mapaInstance.invalidateSize(), 150);
 }
